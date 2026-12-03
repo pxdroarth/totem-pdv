@@ -7,13 +7,14 @@ const OUT = path.join(SAIDA, 'catalogo-admin');
 const { Banco: BancoCat } = require('../../src/db');
 const CATALOGO = BancoCat.entradasCatalogo();
 const N = CATALOGO.length; // total do catálogo (cresce a cada lote de produtos)
+const EX = CATALOGO.filter(e => e.exemplo).length; // produtos com preço de exemplo
 (async () => {
   const { app, pg, erros, set, shot } = await abrir('catalogo-admin');
   // ---- catálogo inicial ----
   const prods = await pg.evaluate(() => pdv.produtos());
   ok(prods.length === N, `abre com os ${N} itens do catálogo (veio ${prods.length})`);
   ok(prods.every(p => p.imagem && fs.existsSync(p.imagem)), 'todos com foto copiada para a pasta do sistema');
-  ok(prods.filter(p => p.precoExemplo).length === 28 && prods.every(p => p.precoCentavos > 0 || (p.semPreco && !p.ativo)), 'Empório com preço de exemplo marcado; sem preço fica oculto');
+  ok(prods.filter(p => p.precoExemplo).length === EX && prods.every(p => p.precoCentavos > 0 || (p.semPreco && !p.ativo)), 'Empório com preço de exemplo marcado; sem preço fica oculto');
   const whey = prods.find(p => p.nome === '100% Whey Profit 900g');
   ok(whey && whey.precoCentavos === 11990 && !whey.precoExemplo && whey.opcoes[0].itens.map(i => i.nome).join() === 'Baunilha,Chocolate,Morango' &&
     prods.find(p => p.nome.startsWith('Força do Vaqueiro')).precoCentavos === 12000, 'suplementos com preço da loja e sabores do whey');
@@ -31,7 +32,7 @@ const N = CATALOGO.length; // total do catálogo (cresce a cada lote de produtos
 
   // ---- admin ----
   pg.evaluate(() => { abrirAdmin(); }); await pg.waitForSelector('#modal-pin.aberto'); await pg.keyboard.type('1234'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(700);
-  ok(await pg.isVisible('#aviso-exemplo') && (await pg.textContent('#aviso-exemplo')).includes('28'), 'aviso: 28 produtos com preço de exemplo');
+  ok(await pg.isVisible('#aviso-exemplo') && (await pg.textContent('#aviso-exemplo')).includes(String(EX)), 'aviso: produtos com preço de exemplo');
   await shot('2-admin-lista');
 
   // preço rápido
@@ -52,7 +53,7 @@ const N = CATALOGO.length; // total do catálogo (cresce a cada lote de produtos
 
   // filtros
   await pg.selectOption('#filtro-estoque-admin', 'exemplo'); await pg.waitForTimeout(300);
-  ok(await pg.$$eval('#tabela-produtos tr', t => t.length) === 26, 'filtro "Preço de exemplo": 26');
+  ok(await pg.$$eval('#tabela-produtos tr', t => t.length) === EX - 2, 'filtro "Preço de exemplo"');
   await pg.selectOption('#filtro-estoque-admin', ''); await pg.selectOption('#filtro-categoria-admin', 'Bebidas'); await pg.waitForTimeout(300);
   ok(await pg.$$eval('#tabela-produtos tr', t => t.length) === CATALOGO.filter(e => e.categoria === 'Bebidas').length, 'filtro por categoria Bebidas');
 
