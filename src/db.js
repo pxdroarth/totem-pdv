@@ -264,6 +264,7 @@ class Banco {
         atual.precoCentavos = e.preco;
         if (e.exemplo) atual.precoExemplo = true; else delete atual.precoExemplo;
         if (atual.semPreco && e.preco > 0) { delete atual.semPreco; atual.ativo = true; }
+        if (!(e.preco > 0)) { atual.semPreco = true; atual.ativo = false; } // catálogo passou a "sem preço": sai do totem até a loja digitar
       }
       if (marca.foto !== antes.foto && fotoDoCatalogo) { const f = this._copiarFotoCatalogo(e.foto); if (f) { atual.imagem = f; res.fotos++; } }
       const g = (atual.opcoes || []).find(x => normalizar(x.nome) === 'sabor');

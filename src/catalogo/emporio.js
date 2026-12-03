@@ -44,7 +44,7 @@ const PRODUTOS = [
   ['Salada de Fruta com Iogurte 300ml', 'Sobremesas', 1000, true, 'salada-de-fruta-com-iogurte-300ml'],
   ['Salada de Fruta com Iogurte 500ml', 'Sobremesas', 1500, true, 'salada-de-fruta-com-iogurte-500ml'],
   ['Coca-Cola Lata 350ml', 'Bebidas', 600, false, 'coca-cola-lata-350ml'],
-  ['Coca-Cola Zero Lata 350ml', 'Bebidas', 500, false, 'coca-cola-zero-lata-350ml', null, true], // preço da etiqueta (03/12/2026)
+  ['Coca-Cola Zero Lata 350ml', 'Bebidas', 0, false, 'coca-cola-zero-lata-350ml', null, true], // sem preço: a loja digita no painel
   ['Fanta Laranja Lata 350ml', 'Bebidas', 600, false, 'fanta-laranja-lata-350ml'],
   ['Fanta Uva Lata 350ml', 'Bebidas', 600, false, 'fanta-uva-lata-350ml'],
   ['Guaraná Kuat Lata 350ml', 'Bebidas', 600, false, 'guarana-kuat-lata-350ml'],
