@@ -103,6 +103,7 @@ const PRODUTOS = [
   ["Bendu Soft Bar Cookies'n Cream 45g", 'Snacks', 1150, 'bendu-soft-bar-cookies'],
   // preço 0 = SEM PREÇO: entram ocultos no totem; aparecem sozinhos quando a loja digitar o preço no painel
   ['Supino Barra de Banana e Morango', 'Snacks', 0, 'supino-banana-morango'],
+  ['Barra de Cereais Trio Zero Açúcar Banana e Chocolate 18g', 'Snacks', 400, 'trio-zero-banana-chocolate'],
   ['Beef Crispy Protein Sabor Churrasco', 'Snacks', 1100, 'beef-crispy-protein-churrasco'],
   ['Energel Outdoors Body Action Morango 30g', 'Pré-Treino', 0, 'energel-outdoors-morango'],
   ['Goiabinha Mais Leve Zero Açúcar 30g', 'Doces e Pastas', 0, 'goiabinha-mais-leve'],
