@@ -48,6 +48,10 @@ const PRODUTOS = [
   ['Fanta Laranja Lata 350ml', 'Bebidas', 600, false, 'fanta-laranja-lata-350ml'],
   ['Fanta Uva Lata 350ml', 'Bebidas', 600, false, 'fanta-uva-lata-350ml'],
   ['Guaraná Kuat Lata 350ml', 'Bebidas', 600, false, 'guarana-kuat-lata-350ml'],
+  ['Guaraná Antarctica Zero Lata 350ml', 'Bebidas', 500, false, 'guarana-antarctica-zero-lata-350ml', null, true], // etiqueta da loja (18/12/2026)
+  ['Pepsi Black Lata 350ml', 'Bebidas', 500, false, 'pepsi-black-lata-350ml', null, true], // etiqueta da loja (18/12/2026)
+  ['H2OH! Limoneto 500ml', 'Bebidas', 700, false, 'h2oh-limoneto-500ml', null, true], // etiqueta da loja (18/12/2026)
+  ['Gatorade Morango e Maracujá', 'Bebidas', 790, false, 'gatorade-morango-maracuja', null, true], // etiqueta da loja (18/12/2026)
   ['Água Mineral Naturágua 500ml', 'Bebidas', 400, false, 'agua-mineral-naturagua-500ml'],
   ['Água de Coco (coco verde)', 'Bebidas', 300, false, 'agua-de-coco', null, true], // preço da loja (05/11/2026)
   ['Água Mineral 1L', 'Bebidas', 500, false, 'agua-mineral-naturagua-500ml', null, true], // preço da loja (05/11/2026); foto da de 500ml até chegar a dela
